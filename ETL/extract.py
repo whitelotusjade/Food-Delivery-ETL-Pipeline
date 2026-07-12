@@ -8,13 +8,13 @@ def extract_data():
 
 
     df['discount_code'] = df['discount_code'].fillna('No discount')
-    df['discount_type'] = df['type_code'].fillna('Unknown')
+    df['discount_type'] = df['discount_type'].fillna('Unknown')
 
     df = df.drop_duplicates()
 
     return df
 
-
+extract_data()
 
 
 
