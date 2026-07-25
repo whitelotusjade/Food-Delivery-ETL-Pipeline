@@ -1,16 +1,23 @@
+import os
 from sqlalchemy import create_engine
 
+
 def load_data(tables: dict):
+    # Load variables from the .env file
+    load_dotenv()
 
-    engine = create_engine('postgresql://postgres:SQLpass123.@localhost:5432/food_delivery_pipeline')
+    # Connect to the PostgreSQL database
+    engine = create_engine(os.getenv("DATABASE_URL"))
 
-    for table_name, df  in tables.items():
+    # Load each table into PostgreSQL
+    for table_name, df in tables.items():
         print(f"Loading {table_name}...")
-        df.to_sql(table_name, 
-                  engine, 
-                  if_exists = 'replace', 
-                  index=False)
+        df.to_sql(
+            table_name,
+            engine,
+            if_exists="replace",
+            index=False,
+        )
 
-    print('All table loaded successfully')
-
-
+    # Confirm all tables were loaded
+    print("All tables loaded successfully.")
